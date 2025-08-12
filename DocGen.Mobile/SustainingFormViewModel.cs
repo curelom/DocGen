@@ -11,9 +11,9 @@ public partial class SustainingFormViewModel : ObservableObject
     private SustainingDocument sustainingDocument = new();
 
     [ObservableProperty]
-    private ObservableCollection<Unit> units = new();
+    private ObservableCollection<Unit> units = [];
 
-    public List<Sex> SexValues { get; } = Enum.GetValues(typeof(Sex)).Cast<Sex>().ToList();
+    public List<Sex> SexValues { get; } = [.. Enum.GetValues<Sex>().Cast<Sex>()];
 
     public SustainingFormViewModel()
     {
@@ -33,6 +33,8 @@ public partial class SustainingFormViewModel : ObservableObject
             SustainingDocument.PeopleReleased.Add(new PersonRelease() { Calling = "my calling", Name = "My Name", Sex = Sex.Male, Ward = Units.FirstOrDefault() });
         if (SustainingDocument.PeopleSustained.Count == 0)
             SustainingDocument.PeopleSustained.Add(new PersonSustain(){ Calling = "my calling", Name = "My Name", Sex = Sex.Male, Ward = Units.FirstOrDefault() });
+        // Ensure ReleaseUnitCombo is initialized if needed
+        // Example: SustainingDocument.ReleaseUnitCombo = UnitComboEnum.Stake;
     }
 
     [RelayCommand]

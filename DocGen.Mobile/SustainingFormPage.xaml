@@ -16,11 +16,11 @@
             <Label Text="Create Sustaining Document" FontSize="24" FontAttributes="Bold" />
             <Entry x:Name="TitleEntry" Placeholder="Title" Text="{Binding SustainingDocument.Title, Mode=TwoWay}" />
             <DatePicker x:Name="DatePicker" Date="{Binding SustainingDocument.Date, Mode=TwoWay}" />
-            <Label Text="Unit Type" FontAttributes="Bold" />
+            <Label Text="Release Unit Combo" FontAttributes="Bold" />
             <StackLayout Orientation="Horizontal" Spacing="16">
-                <RadioButton GroupName="UnitComboGroup" Content="Ward" IsChecked="{Binding SustainingDocument.UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0, Mode=TwoWay}" />
-                <RadioButton GroupName="UnitComboGroup" Content="Stake" IsChecked="{Binding SustainingDocument.UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=1, Mode=TwoWay}" />
-                <RadioButton GroupName="UnitComboGroup" Content="Stake or Ward" IsChecked="{Binding SustainingDocument.UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=2, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Ward" IsChecked="{Binding SustainingDocument.ReleaseUnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Stake" IsChecked="{Binding SustainingDocument.ReleaseUnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=1, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Stake or Ward" IsChecked="{Binding SustainingDocument.ReleaseUnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=2, Mode=TwoWay}" />
             </StackLayout>
             <Label Text="Units" FontAttributes="Bold" />
             <inputs:SfComboBox x:Name="UnitsComboBox"
@@ -47,6 +47,12 @@
             </syncfusion:SfDataGrid>
             <Button Text="Add Person Released" Command="{Binding AddPersonReleasedCommand}" />
             <Label Text="People Sustained" FontAttributes="Bold" />
+            <Label Text="Sustaining Unit Combo" FontAttributes="Bold" />
+            <StackLayout Orientation="Horizontal" Spacing="16">
+                <RadioButton GroupName="UnitComboGroup" Content="Ward" IsChecked="{Binding SustainingDocument.SustainingUnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Stake" IsChecked="{Binding SustainingDocument.SustainingUnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=1, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Stake or Ward" IsChecked="{Binding SustainingDocument.SustainingUnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=2, Mode=TwoWay}" />
+            </StackLayout>
             <syncfusion:SfDataGrid x:Name="SustainedDataGrid"
                                    ItemsSource="{Binding SustainingDocument.PeopleSustained}"
                                    HeightRequest="200"
@@ -66,7 +72,7 @@
             <Label Text="Sustain Display" />
             <Label x:Name="SummaryOfSustainingsDisplayEditor"  Text="{Binding SustainingDocument.SummaryOfSustainingsDisplay, Mode=OneWay}" />
             <Label Text="Release Display" />
-            <Label x:Name="SummaryOfReleaseDisplayEditor"  Text="{Binding SustainingDocument.SummaryOfReleasesDisplay, Mode=OneWay}" />
+            <Label x:Name="SummaryOfReleaseDisplayLabel"  Text="{Binding SustainingDocument.SummaryOfReleasesDisplay, Mode=OneWay}" />
             <Button Text="Submit" Command="{Binding SubmitCommand}" />
 
 			<Label Text="Release Instructions" />

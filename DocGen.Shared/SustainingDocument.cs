@@ -21,11 +21,11 @@ public partial class SustainingDocument : ObservableObject
     partial void OnUnitsChanged(List<Unit> value) { OnPropertyChanged(nameof(SummaryOfReleasesDisplay)); OnPropertyChanged(nameof(SummaryOfSustainingsDisplay)); }
 
     [ObservableProperty]
-    private DateOnly date = new DateOnly(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
+    private DateOnly date = new(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
     partial void OnDateChanged(DateOnly value) { OnPropertyChanged(nameof(SummaryOfReleasesDisplay)); OnPropertyChanged(nameof(SummaryOfSustainingsDisplay)); }
 
     [ObservableProperty]
-    private string summaryOfReleases = "The following {people} {have} been released from {callings} in the {units} and we would like to give {pronoun} a vote of thanks for {possessive_pronoun} service.";
+    private string summaryOfReleases = "The following {people} {have} been released from {callings} in the {unit} and we would like to give {pronoun} a vote of thanks for {possessive_pronoun} service.";
     partial void OnSummaryOfReleasesChanged(string value) { OnPropertyChanged(nameof(SummaryOfReleasesDisplay)); OnPropertyChanged(nameof(SummaryOfSustainingsDisplay)); }
 
     public string SummaryOfReleasesDisplay
@@ -36,7 +36,7 @@ public partial class SustainingDocument : ObservableObject
             string people = "";
             string have = "has";
             string unitComboDisplay = "Stake";
-            switch (UnitCombo)
+            switch (ReleaseUnitCombo)
             {
                 case UnitComboEnum.Ward:
                     unitComboDisplay = "Ward";
@@ -138,6 +138,18 @@ public partial class SustainingDocument : ObservableObject
             string pronoun = "them";
             string people = "";
             string have = "has";
+
+            string unitComboDisplay = "Stake";
+            switch (SustainingUnitCombo)
+            {
+                case UnitComboEnum.Ward:
+                    unitComboDisplay = "Ward";
+                    break;
+                case UnitComboEnum.StakeOrWard:
+                    unitComboDisplay = "Stake or Ward";
+                    break;
+            }
+
             if (PeopleSustained.Count > 1)
             {
                 people = "people";
@@ -165,7 +177,7 @@ public partial class SustainingDocument : ObservableObject
 
             return SummaryOfSustainings.Replace("{people}", people)
                                     .Replace("{callings}", callings)
-                                    .Replace("{units}", units)
+                                    .Replace("{unit}", unitComboDisplay)
                                     .Replace("{pronoun}", pronoun)
                                     .Replace("{have}", have);
         }
@@ -217,7 +229,13 @@ public partial class SustainingDocument : ObservableObject
     private string sustainInstructions = "Those in favor may manifest by the uplifted hand.  [Pause briefly for the sustaining vote]\r\nThose opposed, if any, may manifest it. [Pause briefly to allow for a dissenting vote, if any]\r\n";
 
     [ObservableProperty]
-    private UnitComboEnum unitCombo = UnitComboEnum.Stake;
+    private UnitComboEnum releaseUnitCombo = UnitComboEnum.Stake;
+    partial void OnReleaseUnitComboChanged(UnitComboEnum value) { OnPropertyChanged(nameof(SummaryOfReleasesDisplay)); OnPropertyChanged(nameof(SummaryOfSustainingsDisplay)); }
+
+    [ObservableProperty]
+    private UnitComboEnum sustainingUnitCombo = UnitComboEnum.Stake;
+    partial void OnSustainingUnitComboChanged(UnitComboEnum value) { OnPropertyChanged(nameof(SummaryOfReleasesDisplay)); OnPropertyChanged(nameof(SummaryOfSustainingsDisplay)); }
+
 
     public SustainingDocument()
     {
