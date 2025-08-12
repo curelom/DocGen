@@ -14,23 +14,23 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="16">
             <Label Text="Create Sustaining Document" FontSize="24" FontAttributes="Bold" />
-            <Entry x:Name="TitleEntry" Placeholder="Title" Text="{Binding Title, Mode=TwoWay}" />
-            <DatePicker x:Name="DatePicker" Date="{Binding Date, Mode=TwoWay}" />
+            <Entry x:Name="TitleEntry" Placeholder="Title" Text="{Binding SustainingDocument.Title, Mode=TwoWay}" />
+            <DatePicker x:Name="DatePicker" Date="{Binding SustainingDocument.Date, Mode=TwoWay}" />
             <Label Text="Unit Type" FontAttributes="Bold" />
             <StackLayout Orientation="Horizontal" Spacing="16">
-                <RadioButton GroupName="UnitComboGroup" Content="Ward" IsChecked="{Binding UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0, Mode=TwoWay}" />
-                <RadioButton GroupName="UnitComboGroup" Content="Stake" IsChecked="{Binding UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=1, Mode=TwoWay}" />
-                <RadioButton GroupName="UnitComboGroup" Content="Stake or Ward" IsChecked="{Binding UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=2, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Ward" IsChecked="{Binding SustainingDocument.UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=0, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Stake" IsChecked="{Binding SustainingDocument.UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=1, Mode=TwoWay}" />
+                <RadioButton GroupName="UnitComboGroup" Content="Stake or Ward" IsChecked="{Binding SustainingDocument.UnitCombo, Converter={StaticResource IntEqualsConverter}, ConverterParameter=2, Mode=TwoWay}" />
             </StackLayout>
             <Label Text="Units" FontAttributes="Bold" />
             <inputs:SfComboBox x:Name="UnitsComboBox"
-                              ItemsSource="{Binding Units, Source={x:Reference Name=Page}}"
+                              ItemsSource="{Binding Units}"
                               DisplayMemberPath="Name"
                               SelectedValuePath="UnitCode"
                               Placeholder="Select a unit" />
             <Label Text="People Released" FontAttributes="Bold" />
             <syncfusion:SfDataGrid x:Name="ReleasedDataGrid"
-                                   ItemsSource="{Binding PeopleReleased}"
+                                   ItemsSource="{Binding SustainingDocument.PeopleReleased}"
                                    HeightRequest="200"
                                    SelectionMode="Single"
                                    BackgroundColor="Yellow"
@@ -42,13 +42,13 @@
                     <syncfusion:DataGridComboBoxColumn x:Name="ReleasedSexColumn" MappingName="Sex" HeaderText="Sex" Width="100" />
                     <syncfusion:DataGridTextColumn MappingName="Calling" HeaderText="Calling" Width="400" />
                     <syncfusion:DataGridComboBoxColumn MappingName="Ward" HeaderText="Ward" Width="150"
-                        ItemsSource="{Binding Units, Source={x:Reference Name=Page}}" DisplayMemberPath="Name" />
+                        ItemsSource="{Binding Units}" DisplayMemberPath="Name" />
                 </syncfusion:SfDataGrid.Columns>
             </syncfusion:SfDataGrid>
-            <Button Text="Add Person Released" Clicked="OnAddPersonReleased" />
+            <Button Text="Add Person Released" Command="{Binding AddPersonReleasedCommand}" />
             <Label Text="People Sustained" FontAttributes="Bold" />
             <syncfusion:SfDataGrid x:Name="SustainedDataGrid"
-                                   ItemsSource="{Binding PeopleSustained}"
+                                   ItemsSource="{Binding SustainingDocument.PeopleSustained}"
                                    HeightRequest="200"
                                    SelectionMode="Single"
                                    BackgroundColor="Yellow"
@@ -59,24 +59,24 @@
                     <syncfusion:DataGridComboBoxColumn x:Name="SustainedSexColumn" MappingName="Sex" HeaderText="Sex" Width="100" />
                     <syncfusion:DataGridTextColumn MappingName="Calling" HeaderText="Calling" Width="400" />
                     <syncfusion:DataGridComboBoxColumn MappingName="Ward" HeaderText="Ward" Width="150"
-                        ItemsSource="{Binding Units, Source={x:Reference Name=Page}}" DisplayMemberPath="Name" />
+                        ItemsSource="{Binding Units}" DisplayMemberPath="Name" />
                 </syncfusion:SfDataGrid.Columns>
             </syncfusion:SfDataGrid>
-            <Button Text="Add Person Sustained" Clicked="OnAddPersonSustained" />
+            <Button Text="Add Person Sustained" Command="{Binding AddPersonSustainedCommand}" />
             <Label Text="Sustain Display" />
-            <Label x:Name="SummaryOfSustainingsDisplayEditor"  Text="{Binding SummaryOfSustainingsDisplay, Mode=OneWay}" />
+            <Label x:Name="SummaryOfSustainingsDisplayEditor"  Text="{Binding SustainingDocument.SummaryOfSustainingsDisplay, Mode=OneWay}" />
             <Label Text="Release Display" />
-            <Label x:Name="SummaryOfReleaseDisplayEditor"  Text="{Binding SummaryOfReleasesDisplay, Mode=OneWay}" />
-            <Button Text="Submit" Clicked="OnSubmit" />
+            <Label x:Name="SummaryOfReleaseDisplayEditor"  Text="{Binding SustainingDocument.SummaryOfReleasesDisplay, Mode=OneWay}" />
+            <Button Text="Submit" Command="{Binding SubmitCommand}" />
 
 			<Label Text="Release Instructions" />
-			<Editor x:Name="ReleaseInstructionsEditor" AutoSize="TextChanges" Text="{Binding ReleaseInstructions, Mode=TwoWay}" />
+			<Editor x:Name="ReleaseInstructionsEditor" AutoSize="TextChanges" Text="{Binding SustainingDocument.ReleaseInstructions, Mode=TwoWay}" />
 			<Label Text="Sustain Instructions" />
-			<Editor x:Name="SustainInstructionsEditor" AutoSize="TextChanges" Text="{Binding SustainInstructions, Mode=TwoWay}" />
+			<Editor x:Name="SustainInstructionsEditor" AutoSize="TextChanges" Text="{Binding SustainingDocument.SustainInstructions, Mode=TwoWay}" />
 			<Label Text="Summary of Releases" />
-			<Editor x:Name="SummaryOfReleasesEditor" AutoSize="TextChanges" Text="{Binding SummaryOfReleases, Mode=TwoWay}" />
+			<Editor x:Name="SummaryOfReleasesEditor" AutoSize="TextChanges" Text="{Binding SustainingDocument.SummaryOfReleases, Mode=TwoWay}" />
 			<Label Text="Summary of Sustainings" />
-			<Editor x:Name="SummaryOfSustainingsEditor" AutoSize="TextChanges" Text="{Binding SummaryOfSustainings, Mode=TwoWay}" />
+			<Editor x:Name="SummaryOfSustainingsEditor" AutoSize="TextChanges" Text="{Binding SustainingDocument.SummaryOfSustainings, Mode=TwoWay}" />
 
 		</VerticalStackLayout>
     </ScrollView>
