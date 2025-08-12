@@ -1,0 +1,136 @@
+@page "/sustaining-document-form"
+@using DocGen.Shared
+@using Microsoft.AspNetCore.Components.Forms
+@using Syncfusion.Blazor.Inputs
+@using Syncfusion.Blazor.Calendars
+@using Syncfusion.Blazor.Buttons
+@using Syncfusion.Blazor.DropDowns
+
+<EditForm Model="sustainingDocument" OnValidSubmit="HandleValidSubmit">
+    <ValidationSummary />
+    <h3>Create Sustaining Document</h3>
+    <div class="mb-3">
+        <label>Title</label>
+        <SfTextBox @bind-Value="sustainingDocument.Title" CssClass="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Date</label>
+        <SfDatePicker @bind-Value="sustainingDocument.Date" CssClass="form-control" />
+    </div>
+    <h4>Units</h4>
+    <div class="mb-3">
+        <label>Select Units</label>
+        <div>
+            @foreach (var unit in units)
+            {
+                var isChecked = sustainingDocument.Units.Any(u => u.UnitCode == unit.UnitCode);
+                <SfCheckBox Checked="isChecked" Change="(args) => OnUnitCheckboxChanged(args.Checked, unit)">@unit.Name (@unit.UnitCode)</SfCheckBox>
+            }
+        </div>
+    </div>
+    <h4>People Released</h4>
+    @foreach (var person in sustainingDocument.PeopleReleased)
+    {
+        <div class="border p-2 mb-2">
+            <label>Name</label>
+            <SfTextBox @bind-Value="person.Name" CssClass="form-control" />
+            <label>Sex</label>
+            <SfRadioButton Name="@GetPersonRadioGroupName(person)" Value="Male" Checked="@(person.Sex == Sex.Male)" Change="(args) => { person.Sex = Sex.Male; NotifyStateChanged(); }">Male</SfRadioButton>
+            <SfRadioButton Name="@GetPersonRadioGroupName(person)" Value="Female" Checked="@(person.Sex == Sex.Female)" Change="(args) => { person.Sex = Sex.Female; NotifyStateChanged(); }">Female</SfRadioButton>
+            <label>Calling</label>
+            <SfTextBox @bind-Value="person.Calling" CssClass="form-control" />
+            <label>Ward</label>
+            <SfDropDownList TValue="string" Value="@GetWardUnitCode(person)" ValueChanged="@(code => SetPersonWard(person, code))" DataSource="@units.Where(u => u.Type == UnitType.Ward).ToList()" Placeholder="Select Ward" TItem="Unit" ValueField="UnitCode" TextField="Name" />
+            <SfButton CssClass="e-danger" Content="Remove" OnClick="@(() => RemovePersonReleased(person))" />
+        </div>
+    }
+    <SfButton CssClass="e-secondary mb-3" Content="Add Person Released" OnClick="AddPersonReleased" />
+    <h4>People Sustained</h4>
+    @foreach (var person in sustainingDocument.PeopleSustained)
+    {
+        <div class="border p-2 mb-2">
+            <label>Name</label>
+            <SfTextBox @bind-Value="person.Name" CssClass="form-control" />
+            <label>Sex</label>
+            <SfRadioButton Name="@GetPersonRadioGroupName(person)" Value="Male" Checked="@(person.Sex == Sex.Male)" Change="(args) => { person.Sex = Sex.Male; NotifyStateChanged(); }">Male</SfRadioButton>
+            <SfRadioButton Name="@GetPersonRadioGroupName(person)" Value="Female" Checked="@(person.Sex == Sex.Female)" Change="(args) => { person.Sex = Sex.Female; NotifyStateChanged(); }">Female</SfRadioButton>
+            <label>Calling</label>
+            <SfTextBox @bind-Value="person.Calling" CssClass="form-control" />
+            <label>Ward</label>
+            <SfDropDownList TValue="string" Value="@GetWardUnitCode(person)" ValueChanged="@(code => SetPersonWard(person, code))" DataSource="@units.Where(u => u.Type == UnitType.Ward).ToList()" Placeholder="Select Ward" TItem="Unit" ValueField="UnitCode" TextField="Name" />
+            <SfButton CssClass="e-danger" Content="Remove" OnClick="@(() => RemovePersonSustained(person))" />
+        </div>
+    }
+    <SfButton CssClass="e-secondary mb-3" Content="Add Person Sustained" OnClick="AddPersonSustained" />
+    <div class="mb-3">
+        <label><b>Release Summary Preview:</b></label>
+        <div class="alert alert-info">@sustainingDocument.SummaryOfReleasesDisplay</div>
+    </div>
+    <div class="mb-3">
+        <label><b>Sustaining Summary Preview:</b></label>
+        <div class="alert alert-info">@sustainingDocument.SummaryOfSustainingsDisplay</div>
+    </div>
+    <div class="mb-3">
+        <label>Summary of Releases</label>
+        <SfTextBox @bind-Value="sustainingDocument.SummaryOfReleases" CssClass="form-control" Multiline="true" />
+    </div>
+    <div class="mb-3">
+        <label>Summary of Sustainings</label>
+        <SfTextBox @bind-Value="sustainingDocument.SummaryOfSustainings" CssClass="form-control" Multiline="true" />
+    </div>
+    <div class="mb-3">
+        <label>Release Instructions</label>
+        <SfTextBox @bind-Value="sustainingDocument.ReleaseInstructions" CssClass="form-control" Multiline="true" />
+    </div>
+    <div class="mb-3">
+        <label>Sustain Instructions</label>
+        <SfTextBox @bind-Value="sustainingDocument.SustainInstructions" CssClass="form-control" Multiline="true" />
+    </div>
+    <SfButton CssClass="e-primary" Content="Submit" IsPrimary="true" Type="Submit" />
+</EditForm>
+
+@code {
+    private SustainingDocument sustainingDocument = new();
+    private List<Unit> units = [];
+
+    private string GetPersonRadioGroupName(object person) => $"sex-{person.GetHashCode()}";
+    private string? GetWardUnitCode(Person person) => person.Ward?.UnitCode;
+
+    private void OnUnitCheckboxChanged(bool isChecked, Unit unit)
+    {
+        if (isChecked)
+        {
+            if (!sustainingDocument.Units.Any(u => u.UnitCode == unit.UnitCode))
+                sustainingDocument.Units.Add(unit);
+        }
+        else
+        {
+            var toRemove = sustainingDocument.Units.FirstOrDefault(u => u.UnitCode == unit.UnitCode);
+            if (toRemove != null)
+                sustainingDocument.Units.Remove(toRemove);
+        }
+        NotifyStateChanged();
+    }
+    private void AddUnit() => sustainingDocument.Units.Add(new Unit());
+    private void RemoveUnit(Unit unit) => sustainingDocument.Units.Remove(unit);
+    private void AddPersonReleased() { sustainingDocument.PeopleReleased.Add(new PersonRelease()); NotifyStateChanged(); }
+    private void RemovePersonReleased(PersonRelease person) { sustainingDocument.PeopleReleased.Remove(person); NotifyStateChanged(); }
+    private void AddPersonSustained() { sustainingDocument.PeopleSustained.Add(new PersonSustain()); NotifyStateChanged(); }
+    private void RemovePersonSustained(PersonSustain person) { sustainingDocument.PeopleSustained.Remove(person); NotifyStateChanged(); }
+    private void HandleValidSubmit() { /* TODO: Save or send the sustainingDocument */ }
+    private void NotifyStateChanged() => StateHasChanged();
+    private void SetPersonWard(Person person, string? unitCode) { person.Ward = units.FirstOrDefault(u => u.UnitCode == unitCode); NotifyStateChanged(); }
+    protected override void OnInitialized()
+    {
+        var allUnit = new Unit { Name = "All", Type = UnitType.Other, UnitCode = "All" };
+        units.Add(allUnit);
+        units.Add(new Unit { Name = "Country Lane", Type = UnitType.Ward, UnitCode = "CL" });
+        units.Add(new Unit { Name = "Springbrook", Type = UnitType.Ward, UnitCode = "SB" });
+        units.Add(new Unit { Name = "Pheasant Run", Type = UnitType.Ward, UnitCode = "PR" });
+        units.Add(new Unit { Name = "Roy 1st", Type = UnitType.Ward, UnitCode = "R1" });
+        units.Add(new Unit { Name = "Roy West Park", Type = UnitType.Ward, UnitCode = "RWP" });
+        units.Add(new Unit { Name = "Wheatridge", Type = UnitType.Ward, UnitCode = "WR" });
+        sustainingDocument.Units.Add(allUnit);
+    }
+}
+

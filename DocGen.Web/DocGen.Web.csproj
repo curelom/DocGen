@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DocGen.ServiceDefaults\DocGen.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\DocGen.Shared\DocGen.Shared.csproj" />
+    <ProjectReference Include="..\DocGen.Components\DocGen.Components.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Syncfusion package will be added next -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Syncfusion.Blazor" Version="30.2.4" />
+  </ItemGroup>
+
+</Project>
